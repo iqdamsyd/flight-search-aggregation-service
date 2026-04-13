@@ -1,0 +1,11 @@
+services:
+  app:
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    stop_signal: SIGKILL
+    restart: "on-failure:5"
